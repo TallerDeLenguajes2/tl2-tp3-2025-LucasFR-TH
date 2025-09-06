@@ -64,31 +64,33 @@ public class Cadeteria
     }
 
     
-
     // metodo para agregar pedido
     public void AgregarPedido(Pedido pedido) => Pedidos.Add(pedido);
 
     // metodo para quitar pedido
     public void QuitarPedido(Pedido pedido) => Pedidos.Remove(pedido);
 
+    // asignar el pedido
+
+    // metodo para reasignar un pedido
     public void ReasignarPedido(Pedido pedido, Cadete cadeteOrigen, Cadete cadeteDestino)
     {
         QuitarPedido(pedido);
         AgregarPedido(pedido);
     }
 
-    // INFORME
-    public void InformeFinal()
-    {
-        Console.WriteLine("========= INFORME FINAL =========");
-        int totalPedidos = 0;
-        foreach (var cad in Cadetes)
-        {
-            int entregados = Pedidos.Count(p => p.Estado == "Entregado");
-            totalPedidos += entregados;
-            Console.WriteLine($"{cad.Nombre} → {cad.PedidosEntregados} entregados | Jornal: ${JornalACobrar(cad.IDCadete)}");
-        }
-        Console.WriteLine($"Total entregados: {totalPedidos}");
-        Console.WriteLine($"Promedio por cadete: {(double)totalPedidos / Cadetes.Count}");
-    }
+    // INFORME // dejo comentado el metodod para crear un informar, en el tp4 creare una clase para poder mostrar estos datos
+    // public void InformeFinal()
+    // {
+    //     Console.WriteLine("========= INFORME FINAL =========");
+    //     int totalPedidos = 0;
+    //     foreach (var cad in Cadetes)
+    //     {
+    //         int entregados = Pedidos.Count(p => p.Estado == "Entregado");
+    //         totalPedidos += entregados;
+    //         Console.WriteLine($"{cad.Nombre} → {cad.PedidosEntregados} entregados | Jornal: ${JornalACobrar(cad.IDCadete)}");
+    //     }
+    //     Console.WriteLine($"Total entregados: {totalPedidos}");
+    //     Console.WriteLine($"Promedio por cadete: {(double)totalPedidos / Cadetes.Count}");
+    // }
 }

@@ -2,7 +2,6 @@ namespace EspacioCliente;
 
 using System;
 
-
 // creo la clase cleinte con properties quines de manera implicita generan los campos
 public class Cliente
 {
